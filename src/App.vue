@@ -23,6 +23,12 @@ watch(customMinute, (newValue) => {
     customMinute.value = 0
   }
 })
+
+// Select all content on focus
+const selectAll = (event: Event) => {
+  const input = event.target as HTMLInputElement
+  input.select()
+}
 </script>
 
 <template>
@@ -33,11 +39,25 @@ watch(customMinute, (newValue) => {
       <div class="input-controls">
         <div class="input-group">
           <label for="hour-input">Giờ:</label>
-          <input id="hour-input" type="number" v-model.number="customHour" min="0" max="23" />
+          <input
+            id="hour-input"
+            type="number"
+            v-model.number="customHour"
+            min="0"
+            max="23"
+            @focus="selectAll"
+          />
         </div>
         <div class="input-group">
           <label for="minute-input">Phút:</label>
-          <input id="minute-input" type="number" v-model.number="customMinute" min="0" max="59" />
+          <input
+            id="minute-input"
+            type="number"
+            v-model.number="customMinute"
+            min="0"
+            max="59"
+            @focus="selectAll"
+          />
         </div>
       </div>
     </div>
