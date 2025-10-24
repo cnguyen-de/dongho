@@ -70,7 +70,7 @@ h2 {
 
 .clock-section {
   margin-bottom: 3rem;
-  padding: 2rem;
+  padding-bottom: 2rem;
   background: #f5f5f5;
   border-radius: 8px;
 }
@@ -78,7 +78,7 @@ h2 {
 .input-controls {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 2px;
   margin-top: 2rem;
   flex-wrap: wrap;
 }
