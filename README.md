@@ -40,3 +40,21 @@ pnpm dev
 ```sh
 pnpm build
 ```
+
+## Deploying with Coolify
+
+The repo ships a multi-stage `Dockerfile` (Node build → nginx static server).
+
+1. In Coolify, create a new resource from this Git repository.
+2. Choose the **Dockerfile** build pack (Dockerfile location: `/Dockerfile`).
+3. Set **Ports Exposes** to `80`.
+4. Add your domain and deploy.
+
+The container serves the built SPA with an SPA fallback to `index.html`, long-term caching for hashed `/assets/*`, and a built-in `HEALTHCHECK`. The nginx config lives in `docker/nginx.conf`.
+
+To test locally:
+
+```sh
+docker build -t clock .
+docker run --rm -p 8080:80 clock
+```
